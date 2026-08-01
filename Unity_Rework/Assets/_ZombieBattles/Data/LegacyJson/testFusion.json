@@ -1,0 +1,20 @@
+{
+    "rarity": 2,
+    "name": "Mr. Peeg",
+    "level": 3,
+    "created_at": "2013-02-11 19:43:05",
+    "sell_currency_value": 0,
+    "updated_at": "2013-02-11 19:43:05",
+    "rank": 1,
+    "card_id": 1340,
+    "base_damage": 25,
+    "abilities": [],
+    "health": 80,
+    "card_type_id": 10,
+    "damage": 50,
+    "xp": 50,
+    "element": 3,
+    "point_cost": 1,
+    "playforge_id": 102,
+    "base_health": 39
+}

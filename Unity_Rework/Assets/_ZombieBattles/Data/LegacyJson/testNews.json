@@ -1,0 +1,86 @@
+{
+    "new_friends": [
+        {
+            "playforge_id": 1234,
+            "level": 10,
+            "avatar": null,
+            "username": "battleman"
+        },
+        {
+            "playforge_id": 21,
+            "level": 14,
+            "avatar": null,
+            "username": "killerman"
+        }
+    ],
+    "unclaimed_cheers": [
+        {
+            "user": {
+                "playforge_id": 21,
+                "level": 14,
+                "avatar": null,
+                "username": "killerman"
+            },
+            "count": 3
+        }
+    ],
+    "new_battles": [
+        {
+            "challenger": {
+                "playforge_id": 21,
+                "level": 14,
+                "avatar": null,
+                "username": "killerman"
+            },
+            "battle_id": 105,
+            "winner_id": 21
+        },
+        {
+            "challenger": {
+                "playforge_id": 21,
+                "level": 14,
+                "avatar": null,
+                "username": "someguy"
+            },
+            "battle_id": 106,
+            "winner_id": 1
+        }
+    ],
+    "pending_flower_zombies": [
+       {
+           "user": {
+               "playforge_id": 21,
+               "level": 14,
+               "avatar": null,
+               "username": "killerman"
+           },
+           "count": 2
+       }
+    ],
+    "developer_news": [
+        {
+            "text": "NEWS FLASH: This news is not at all dismissable in any way whatsoever. Try to dismiss it. YOU CAN'T.",
+            "target": "",
+            "dismissable": false
+        },
+        {
+            "text": "This news is totally dismissable",
+            "target": "",
+            "dismissable": true
+        }
+    ],
+    "event_rewards": [
+        {
+            "reward_type": 5,
+            "text": "You won all these coins!",
+            "amount": 20,
+            "data": {}
+        },
+        {
+            "reward_type": 6,
+            "text": "BRAAAAAAAAIIIIIINNNNNS!",
+            "amount": 2,
+            "data": {}
+        }
+    ]
+}

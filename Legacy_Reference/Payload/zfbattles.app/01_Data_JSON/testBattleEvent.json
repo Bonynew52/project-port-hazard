@@ -1,0 +1,34 @@
+{
+    "event_id": 2,
+    "name": "Winter Event",
+    "description": "This is the Winter event. It's like the Summer event, but colder. You should try to win. If you win, you will get some rewards. The rewards are listed below. Are you actually reading this? Because it's all pretty useless.",
+    "start_time": "2012-12-01 00:00:00",
+    "end_time": "2013-12-28 00:00:00",
+    "user_rank": 35,
+    "reward_tiers": [
+        {
+            "begin": 1,
+            "end": 49,
+            "rewards": [
+                {
+                    "count": 50,
+                    "type": "coin"
+                },
+                {
+                    "count": 1,
+                    "type": "premium_card_pack"
+                }
+            ]
+        },
+        {
+            "begin": 50,
+            "end": 99,
+            "rewards": [
+                {
+                    "count": 3,
+                    "type": "card_pack_for_losers"
+                }
+            ]
+        }
+    ]
+}

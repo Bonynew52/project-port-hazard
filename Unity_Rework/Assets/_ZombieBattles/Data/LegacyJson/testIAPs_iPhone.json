@@ -1,0 +1,10 @@
+{
+    "iaps": [
+             "com.playforge.zfbattles.brains.1",
+             "com.playforge.zfbattles.brains.2",
+             "com.playforge.zfbattles.brains.3",
+             "com.playforge.zfbattles.brains.4",
+             "com.playforge.zfbattles.brains.5",
+             "com.playforge.zfbattles.brains.6"
+    ]
+}

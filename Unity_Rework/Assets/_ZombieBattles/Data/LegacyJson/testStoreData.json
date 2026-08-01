@@ -1,0 +1,219 @@
+{
+    "store": {
+        "sections": {
+            "friend_card_packs" : {
+                "name": "FRIEND CARD PACKS",
+                "items": [
+                    {
+                        "name": "Social Card Pack 1",
+                        "description": "give me your money",
+                        "item_id": 1,
+                        "cost": {
+                            "amount": 1,
+                            "type": "social_points"
+                        },
+                        "card_type_ids": [ 1, 2, 3 ],
+                        "image": "icon_storeCPSocialL.png"
+                    },
+                    {
+                        "name": "Social Card Pack 2",
+                        "description": "srsly hand it over",
+                        "item_id": 2,
+                        "cost": {
+                            "amount": 200,
+                            "type": "social_points"
+                        },
+                        "card_type_ids": [ 4, 5, 6 ],
+                        "image": "icon_storeCPSocialL.png"
+                    },
+                    {
+                        "name": "Social Card Pack 3",
+                        "description": "this one's free jk",
+                        "item_id": 3,
+                        "cost": {
+                            "amount": 300,
+                            "type": "social_points"
+                        },
+                        "card_type_ids": [ 7, 8, 9 ],
+                        "image": "icon_storeCPSocialL.png"
+                    },
+                    {
+                        "name": "Social Card Pack 4",
+                        "description": "$ $ bill yall",
+                        "item_id": 4,
+                        "cost": {
+                            "amount": 400,
+                            "type": "social_points"
+                        },
+                        "card_type_ids": [ 10, 11, 12 ],
+                        "image": "icon_storeCPSocialL.png"
+                    }
+                ]
+            },
+            "token_card_packs" : {
+                "name": "TOKEN CARD PACKS",
+                "items": [
+                    {
+                        "name": "Token Card Pack 1",
+                        "description": "a token card pack",
+                        "item_id": 1,
+                        "cost": {
+                            "amount": 1,
+                            "type": "tokens"
+                        },
+                        "card_type_ids": [ 1, 2, 3 ],
+                        "image": "icon_storeCPTokenL.png"
+                    },
+                    {
+                        "name": "Token Card Pack 2",
+                        "description": "another one",
+                        "item_id": 2,
+                        "cost": {
+                            "amount": 200,
+                            "type": "tokens"
+                        },
+                        "card_type_ids": [ 4, 5, 6 ],
+                        "image": "icon_storeCPTokenL.png"
+                    },
+                    {
+                        "name": "Token Card Pack 3",
+                        "description": "the best one",
+                        "item_id": 3,
+                        "cost": {
+                            "amount": 300,
+                            "type": "tokens"
+                        },
+                        "card_type_ids": [ 7, 8, 9 ],
+                        "image": "icon_storeCPTokenL.png"
+                    },
+                    {
+                        "name": "Token Card Pack 4",
+                        "description": "a just okay one",
+                        "item_id": 4,
+                        "cost": {
+                            "amount": 400,
+                            "type": "tokens"
+                        },
+                        "card_type_ids": [ 10, 11, 12 ],
+                        "image": "icon_storeCPTokenL.png"
+                    },
+                    {
+                        "name": "Token Card Pack 5",
+                        "description": "totally OP",
+                        "item_id": 5,
+                        "cost": {
+                            "amount": 500,
+                            "type": "tokens"
+                        },
+                        "card_type_ids": [ 13, 14, 15 ],
+                        "image": "icon_storeCPTokenL.png"
+                    }
+                ]
+            },
+            "brain_card_packs" : {
+                "name": "PREMIUM CARD PACKS",
+                "items": [
+                    {
+                        "name": "Premium Card Pack 1",
+                        "description": "give me your money",
+                        "item_id": 1,
+                        "cost": {
+                            "amount": 1,
+                            "type": "brains"
+                        },
+                        "card_type_ids": [ 1, 2, 3 ],
+                        "image": "icon_storeCPBrainsL.png"
+                    },
+                    {
+                        "name": "Premium Card Pack 2",
+                        "description": "give it to me",
+                        "item_id": 2,
+                        "cost": {
+                            "amount": 200,
+                            "type": "brains"
+                        },
+                        "card_type_ids": [ 4, 5, 6 ],
+                        "image": "icon_storeCPBrainsL.png"
+                    }
+                ]
+            },
+            "energy" : {
+                "name": "ENERGY",
+                "items": [
+                    {
+                        "name": "Energy Pack",
+                        "description": "a little energy",
+                        "item_id": 3,
+                        "cost": {
+                            "amount": 100,
+                            "type": "brains"
+                        },
+                        "image": "icon_storeEnergyM.png"
+                    },
+                    {
+                        "name": "Energy Pack x5",
+                        "description": "a lotta energy",
+                        "item_id": 4,
+                        "cost": {
+                            "amount": 450,
+                            "type": "brains"
+                        },
+                        "image": "icon_storeEnergyL.png"
+                    }
+                ]
+            },
+            "stamina" : {
+                "name": "STAMINA",
+                "items": [
+                    {
+                        "name": "Stamina Pack",
+                        "description": "una poquita stamina",
+                        "item_id": 3,
+                        "cost": {
+                            "amount": 100,
+                            "type": "brains"
+                        },
+                        "image": "storeStamina.png"
+                    },
+                    {
+                        "name": "Stamina Pack x5",
+                        "description": "mucha stamina",
+                        "item_id": 4,
+                        "cost": {
+                            "amount": 450,
+                            "type": "brains"
+                        },
+                        "image": "storeStamina.png"
+                    }
+                ]
+            },
+            "brains": {
+                "name": "BRAINS",
+                "items": [
+                    {
+                        "name": "Bag of Brains",
+                        "description": "buy it",
+                        "item_id": null,
+                        "apple_product_id": "com.playforge.zfbattles.brains.ipad.1",
+                        "cost": {
+                            "amount": 5,
+                            "type": "iap"
+                        },
+                        "image": "icon_storeBrainsM.png"
+                    },
+                    {
+                        "name": "Sack of Brains",
+                        "description": "BUY IT",
+                        "item_id": null,
+                        "apple_product_id": "com.playforge.zfbattles.brains.ipad.2",
+                        "cost": {
+                            "amount": 10,
+                            "type": "iap"
+                        },
+                        "image": "icon_storeBrainsL.png"
+                    }
+                ]
+            }
+        }
+    }
+}

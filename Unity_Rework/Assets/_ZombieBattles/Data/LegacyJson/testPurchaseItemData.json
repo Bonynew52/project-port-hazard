@@ -1,0 +1,22 @@
+{
+    "received": [
+        {
+            "type": "card",
+            "amount": 1,
+            "card_id": 1,
+            "card_type": 2
+        },
+        {
+            "type": "card",
+            "amount": 1,
+            "card_id": 2,
+            "card_type": 2
+        },
+        {
+            "type": "card",
+            "amount": 1,
+            "card_id": 3,
+            "card_type": 2
+        }
+    ]
+}

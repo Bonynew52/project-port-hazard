@@ -1,0 +1,371 @@
+{
+    "battle_id": 1, 
+    "battle_version": 0, 
+    "battle": {
+        "players": [
+            {
+                "avatar": "", 
+                "deck": {
+                    "cards": [
+                        {
+                            "abilities": [
+                            ], 
+                            "card_id": 1, 
+                            "card_type_id": 1, 
+                            "created_at": null, 
+                            "damage": 10, 
+                            "health": 20, 
+                            "level": 3, 
+                            "name": "Zombie", 
+                            "playforge_id": 10, 
+                            "updated_at": null, 
+                            "xp": 0
+                        }, 
+                        {
+                            "abilities": [
+                            ], 
+                            "card_id": 2, 
+                            "card_type_id": 2, 
+                            "created_at": null, 
+                            "damage": 20, 
+                            "health": 50, 
+                            "level": 8, 
+                            "name": "Zombie", 
+                            "playforge_id": 10, 
+                            "updated_at": null, 
+                            "xp": 300
+                        }
+                    ], 
+                    "deck_points": 2, 
+                    "playforge_id": 10
+                }, 
+                "deck_points": 30, 
+                "user_id": 10, 
+                "username": "Mr. Snrub"
+            }, 
+            {
+                "avatar": "", 
+                "deck": {
+                    "cards": [
+                        {
+                            "abilities": [
+                            ], 
+                            "card_id": 3, 
+                            "card_type_id": 3, 
+                            "created_at": null, 
+                            "damage": 3, 
+                            "health": 15, 
+                            "level": 1, 
+                            "name": "Zombie", 
+                            "playforge_id": 11, 
+                            "updated_at": null, 
+                            "xp": 0
+                        },
+                        {
+                            "abilities": [
+                            ], 
+                            "card_id": 4, 
+                            "card_type_id": 4, 
+                            "created_at": null, 
+                            "damage": 8, 
+                            "health": 20, 
+                            "level": 3, 
+                            "name": "Zombie", 
+                            "playforge_id": 11, 
+                            "updated_at": null, 
+                            "xp": 0
+                        }, 
+                        {
+                            "abilities": [
+                            ], 
+                            "card_id": 5, 
+                            "card_type_id": 5, 
+                            "created_at": null, 
+                            "damage": 15, 
+                            "health": 70, 
+                            "level": 1, 
+                            "name": "Zombie", 
+                            "playforge_id": 11, 
+                            "updated_at": null, 
+                            "xp": 100
+                        }
+                    ], 
+                    "deck_points": 2, 
+                    "playforge_id": 11
+                }, 
+                "deck_points": 30, 
+                "user_id": 11, 
+                "username": "H. Scorpio"
+            }
+        ], 
+        "turns": [
+            {
+                "player_index": 0,
+                "actions": [
+                    {
+                        "player_index": 0,
+                        "action_id": 1, 
+                        "data": {
+                            "base_damage": 10, 
+                            "effective_damage": 10, 
+                            "post_attack": [], 
+                            "reactions": []
+                        }
+                    }
+                ]
+            },
+            {
+                "player_index": 1,
+                "actions": [
+                    {
+                        "player_index": 1,
+                        "action_id": 1, 
+                        "data": {
+                            "base_damage": 3, 
+                            "effective_damage": 3, 
+                            "post_attack": [], 
+                            "reactions": []
+                        }
+                    }
+                ]
+            },
+            {
+                "player_index": 0,
+                "actions": [
+                    {
+                        "player_index": 0,
+                        "action_id": 1, 
+                        "data": {
+                            "base_damage": 10, 
+                            "effective_damage": 10, 
+                            "post_attack": [], 
+                            "reactions": []
+                        }
+                    }
+                ]
+            },
+            {
+                "player_index": 1,
+                "actions": [
+                    {
+                        "player_index": 1,
+                        "action_id": 1, 
+                        "data": {
+                            "base_damage": 8, 
+                            "effective_damage": 8, 
+                            "post_attack": [], 
+                            "reactions": []
+                        }
+                    }
+                ]
+            },
+            {
+                "player_index": 0,
+                "actions": [
+                    {
+                        "player_index": 0,
+                        "action_id": 2, 
+                        "data": {
+                            "ability_id": 0
+                        }
+                    },
+                    {
+                        "player_index": 0,
+                        "action_id": 1, 
+                        "data": {
+                            "base_damage": 10, 
+                            "effective_damage": 10, 
+                            "post_attack": [], 
+                            "reactions": []
+                        }
+                    },
+                    {
+                        "player_index": 0,
+                        "action_id": 1, 
+                        "data": {
+                            "base_damage": 10, 
+                            "effective_damage": 10, 
+                            "post_attack": [], 
+                            "reactions": []
+                        }
+                    }
+                ]
+            },
+            {
+                "player_index": 1,
+                "actions": [
+                    {
+                        "player_index": 1,
+                        "action_id": 1, 
+                        "data": {
+                            "base_damage": 20, 
+                            "effective_damage": 20, 
+                            "post_attack": [], 
+                            "reactions": []
+                        }
+                    }
+                ]
+            },
+            {
+                "player_index": 0,
+                "actions": [
+                    {
+                        "player_index": 0,
+                        "action_id": 1, 
+                        "data": {
+                            "base_damage": 20, 
+                            "effective_damage": 20, 
+                            "post_attack": [], 
+                            "reactions": []
+                        }
+                    }
+                ]
+            },
+            {
+                "player_index": 1,
+                "actions": [
+                    {
+                        "player_index": 1,
+                        "action_id": 1, 
+                        "data": {
+                            "base_damage": 25, 
+                            "effective_damage": 25, 
+                            "post_attack": [
+                                {
+                                    "action_id": 2, 
+                                    "data": {
+                                        "ability_id": 1, 
+                                        "health_modifier": 25
+                                    }, 
+                                    "player_index": 1
+                                }
+                            ], 
+                            "reactions": []
+                        }
+                    }
+                ]
+            },
+            {
+                "player_index": 0,
+                "actions": [
+                    {
+                        "player_index": 0,
+                        "action_id": 2, 
+                        "data": {
+                            "ability_id": 2
+                        }
+                    },
+                    {
+                        "player_index": 0,
+                        "action_id": 1, 
+                        "data": {
+                            "base_damage": 20, 
+                            "effective_damage": 30, 
+                            "post_attack": [], 
+                            "reactions": []
+                        }
+                    }
+                ]
+            },
+            {
+                "player_index": 1,
+                "actions": [
+                    {
+                        "player_index": 1,
+                        "action_id": 1, 
+                        "data": {
+                            "base_damage": 25, 
+                            "effective_damage": 10, 
+                            "post_attack": [], 
+                            "reactions": [
+                                {
+                                    "action_id": 2, 
+                                    "data": {
+                                        "ability_id": 3, 
+                                        "damage_modifier": -15
+                                    }, 
+                                    "player_index": 1
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            {
+                "player_index": 0,
+                "actions": [
+                    {
+                        "player_index": 0,
+                        "action_id": 1, 
+                        "data": {
+                            "base_damage": 20, 
+                            "effective_damage": 20, 
+                            "post_attack": [], 
+                            "reactions": []
+                        }
+                    }
+                ]
+            },
+            {
+                "player_index": 1,
+                "actions": [
+                    {
+                        "player_index": 1,
+                        "action_id": 1, 
+                        "data": {
+                            "base_damage": 25, 
+                            "effective_damage": 10, 
+                            "post_attack": [], 
+                            "reactions": [
+                                {
+                                    "action_id": 2, 
+                                    "data": {
+                                        "ability_id": 3, 
+                                        "damage_modifier": -15
+                                    }, 
+                                    "player_index": 1
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            {
+                "player_index": 0,
+                "actions": [
+                    {
+                        "player_index": 0,
+                        "action_id": 2, 
+                        "data": {
+                            "ability_id": 2
+                        }
+                    },
+                    {
+                        "player_index": 0,
+                        "action_id": 1, 
+                        "data": {
+                            "base_damage": 20, 
+                            "effective_damage": 30, 
+                            "post_attack": [], 
+                            "reactions": []
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    "rewards": [
+        {
+            "type": "battle_points",
+            "amount": 5
+        },
+        {
+            "type": "health_bonus",
+            "amount": 200
+        },
+        {
+            "type": "social_points",
+            "amount": 10
+        }
+    ]
+}

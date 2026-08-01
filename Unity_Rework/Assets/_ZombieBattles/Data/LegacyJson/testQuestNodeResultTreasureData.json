@@ -1,0 +1,27 @@
+{
+	"success": true,
+	"outcome": {
+		"type": "treasure",
+		"loot": [
+			{
+				"type": "currency",
+				"amount": 10
+			},
+			{
+				"type": "token",
+				"amount": 1
+			},
+			{
+				"type": "card",
+				"card_type_id": 7,
+                "card_id": 1942
+			},
+			{
+				"type": "premium_currency",
+				"amount": 1
+			}
+		],
+		"xp": 8,
+        "currency": 12
+	}
+}

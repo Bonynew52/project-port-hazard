@@ -1,0 +1,146 @@
+{
+	"success": true,
+	"outcome": {
+		"type": "battle",
+		"xp": 10,
+        "currency": 15,
+		"loot": [],
+		"data": {
+		    "players": [
+		      {
+		         "user_id":"1",
+		         "username":"Mr. Snrub",
+		         "avatar":"?",
+		         "deck_points":20,
+		         "deck":{
+		            "name":"My Amazing Deck",
+		            "deck_id":1,
+		            "cards":[
+		               {
+		                  "card_id":1,
+		                  "name":"Poppy",
+		                  "level":2,
+		                  "xp":0,
+		                  "effective_damage":5,
+		                  "health":15,
+		                  "abilities":[
+		                     {
+		                        "effect":"ABILITY_EFFECT_HEAL",
+		                        "level":1
+		                     }
+		                  ]
+		               },
+		               {
+		                  "card_id":2,
+		                  "name":"Zombrute",
+		                  "level":9,
+		                  "xp":50,
+		                  "effective_damage":20,
+		                  "health":50,
+		                  "abilities":[
+
+		                  ]
+		               }
+		            ]
+		         }
+		      },
+		      {
+		         "user_id":"2",
+		         "username":"A. Cardplayer",
+		         "avatar":"?",
+		         "deck_points":18,
+		         "deck":{
+		            "name":"PvP Deck",
+		            "deck_id":2,
+		            "cards":[
+		               {
+		                  "card_id":3,
+		                  "name":"Flower Zombie",
+		                  "level":2,
+		                  "xp":100,
+		                  "effective_damage":5,
+		                  "health":10,
+		                  "abilities":[
+		                     {
+		                        "effect":"ABILITY_EFFECT_DOUBLE_DAMAGE",
+		                        "level":2
+		                     }
+		                  ]
+		               },
+		               {
+		                  "card_id":4,
+		                  "name":"Zombie",
+		                  "level":2,
+		                  "xp":200,
+		                  "effective_damage":4,
+		                  "health":15,
+		                  "abilities":[
+		                     {
+		                        "effect":"ABILITY_EFFECT_DOUBLE_ATTACK",
+		                        "level":1
+		                     }
+		                  ]
+		               },
+		               {
+		                  "card_id":5,
+		                  "name":"Zombie",
+		                  "level":3,
+		                  "xp":200,
+		                  "effective_damage":12,
+		                  "health":20,
+		                  "abilities":[
+		                     {
+		                        "effect":"ABILITY_EFFECT_DOUBLE_ATTACK",
+		                        "level":1
+		                     }
+		                  ]
+		               },
+		               {
+		                  "card_id":6,
+		                  "name":"Zombie",
+		                  "level":7,
+		                  "xp":200,
+		                  "effective_damage":16,
+		                  "health":40,
+		                  "abilities":[
+		                     {
+		                        "effect":"ABILITY_EFFECT_DOUBLE_ATTACK",
+		                        "level":1
+		                     }
+		                  ]
+		               }
+		            ]
+		         }
+		      }
+		   ],
+		    "turns": [
+		        {
+		            "player_index": 0,
+		            "actions": [
+		                {
+		                    "action_id": 1,
+		                    "data": {
+		                        "effective_damage": 5,
+		                        "reactions": [],
+		                        "post_attack": []
+		                    }
+		                }
+		            ]
+				},
+		        {
+		            "player_index": 1,
+		            "actions": [
+		                {
+		                    "action_id": 1,
+		                    "data": {
+		                        "effective_damage": 8,
+		                        "reactions": [],
+		                        "post_attack": []
+		                    }
+		                }
+		            ]
+				}
+		    ]
+		}
+	}
+}

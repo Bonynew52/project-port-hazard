@@ -1,0 +1,9 @@
+{
+	"success": true,
+    "next_node_pvp": true,
+	"outcome": {
+		"type": "nothing",
+		"currency": 20,
+		"xp": 2
+	}
+}

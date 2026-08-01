@@ -1,0 +1,46 @@
+{
+    "friends": [
+        {
+            "playforge_id": 1,
+            "username": "Test Friend 1",
+            "level": 4
+        },
+        {
+            "playforge_id":2,
+            "username": "Test Friend 2",
+            "level": 3
+        },
+        {
+            "playforge_id": 3,
+            "username": "Test Friend 3",
+            "level": 2
+        },
+        {
+            "playforge_id": 4,
+            "username": "Test Friend 4",
+            "level": 1
+        }
+    ],
+    "pending": [
+        {
+            "playforge_id": 5,
+            "username": "Test Pending Friend 1",
+            "level": 9
+        },
+        {
+            "playforge_id":6,
+            "username": "Test Pending Friend 2",
+            "level": 8
+        },
+        {
+            "playforge_id": 7,
+            "username": "Test Pending Friend 3",
+            "level": 7
+        },
+        {
+            "playforge_id": 8,
+            "username": "Test Pending Friend 4",
+            "level": 6
+        }
+    ]
+}
