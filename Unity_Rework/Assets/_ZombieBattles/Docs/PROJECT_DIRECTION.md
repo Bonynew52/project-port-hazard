@@ -1,6 +1,6 @@
 # ZombieBattles Unity rework
 
-This Unity project is a clean rebuild.
+This Unity project is a clean 2D port/rework of the old iOS 9 era app bundle.
 
 ## Rules
 
@@ -9,18 +9,20 @@ This Unity project is a clean rebuild.
 - Write new gameplay logic from zero in C#.
 - Import only the art/audio/data that is actively needed.
 - Keep copied legacy JSON files in `Assets/_ZombieBattles/Data/LegacyJson`.
+- Keep gameplay and presentation 2D-first: sprites, orthographic camera, 2D colliders, mobile UI layout.
+- Do not build VR or a 3D reinterpretation unless that becomes a separate experiment later.
 
 ## First implementation targets
 
 1. Core game state and scene flow.
 2. Card and character data models.
-3. Battle prototype using placeholder UI.
+3. Battle prototype using selected legacy 2D sprites and placeholder logic.
 4. Quest node prototype.
 5. Asset import pass for the first playable slice.
 
 ## Folder map
 
-- `Art`: selected sprites and UI art for the rebuilt game.
+- `Art`: selected sprites and UI art for the rebuilt 2D game.
 - `Audio`: selected music and sound effects.
 - `Data`: JSON references and future rebuilt ScriptableObject data.
 - `Prefabs`: reusable Unity objects.

@@ -12,6 +12,7 @@
 .vscode/
 *.csproj
 *.sln
+*.slnx
 *.user
 *.pidb
 *.booproj
