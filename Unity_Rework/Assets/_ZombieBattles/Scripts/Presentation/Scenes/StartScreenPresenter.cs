@@ -15,7 +15,7 @@ namespace ZombieBattles.Presentation.Scenes
         }
 
         [SerializeField] private string splashResourcePath = "StartScreen/splashPage_iphone";
-        [SerializeField] private string buttonResourcePath = "StartScreen/button_green_stretchable_iphone";
+        [SerializeField] private string buttonResourcePath = "StartScreen/button_greenAccount_iphone";
         [SerializeField] private string nextSceneName = "ProvisionalTutorial";
         [SerializeField] private float placeholderLoadSeconds = 0.35f;
 
@@ -23,7 +23,7 @@ namespace ZombieBattles.Presentation.Scenes
         private readonly Vector2 loadButtonCenter = new Vector2(0, -1.8f);
         private readonly Vector2 confirmButtonCenter = new Vector2(-1.15f, -1.65f);
         private readonly Vector2 cancelButtonCenter = new Vector2(1.15f, -1.65f);
-        private readonly Vector2 buttonSize = new Vector2(4.25f, 0.62f);
+        private readonly Vector2 buttonSize = new Vector2(4.25f, 0.7f);
         private readonly Vector2 smallButtonSize = new Vector2(1.85f, 0.52f);
         private readonly System.Collections.Generic.List<GameObject> dynamicObjects = new System.Collections.Generic.List<GameObject>();
         private float loadStartedAt;

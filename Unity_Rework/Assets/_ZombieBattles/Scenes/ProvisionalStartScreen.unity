@@ -203,6 +203,6 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   splashResourcePath: StartScreen/splashPage_iphone
-  buttonResourcePath: StartScreen/button_green_stretchable_iphone
+  buttonResourcePath: StartScreen/button_greenAccount_iphone
   nextSceneName: ProvisionalTutorial
   placeholderLoadSeconds: 0.35
