@@ -1,10 +1,19 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using ZombieBattles.Logic.Save;
 
 namespace ZombieBattles.Presentation.Scenes
 {
     public sealed class StartScreenPresenter : MonoBehaviour
     {
+        private enum MenuState
+        {
+            Loading,
+            MainMenu,
+            ResetWarning,
+            NoSaveWarning
+        }
+
         [SerializeField] private string splashResourcePath = "StartScreen/splashPage_iphone";
         [SerializeField] private string buttonResourcePath = "StartScreen/button_green_stretchable_iphone";
         [SerializeField] private string nextSceneName = "ProvisionalTutorial";
@@ -12,9 +21,13 @@ namespace ZombieBattles.Presentation.Scenes
 
         private readonly Vector2 startButtonCenter = new Vector2(0, -0.85f);
         private readonly Vector2 loadButtonCenter = new Vector2(0, -1.8f);
+        private readonly Vector2 confirmButtonCenter = new Vector2(-1.15f, -1.65f);
+        private readonly Vector2 cancelButtonCenter = new Vector2(1.15f, -1.65f);
         private readonly Vector2 buttonSize = new Vector2(4.25f, 0.62f);
+        private readonly Vector2 smallButtonSize = new Vector2(1.85f, 0.52f);
+        private readonly System.Collections.Generic.List<GameObject> dynamicObjects = new System.Collections.Generic.List<GameObject>();
         private float loadStartedAt;
-        private bool menuVisible;
+        private MenuState state = MenuState.Loading;
 
         private void Awake()
         {
@@ -24,12 +37,12 @@ namespace ZombieBattles.Presentation.Scenes
 
         private void Update()
         {
-            if (!menuVisible && Time.time - loadStartedAt >= placeholderLoadSeconds)
+            if (state == MenuState.Loading && Time.time - loadStartedAt >= placeholderLoadSeconds)
             {
                 ShowMenu();
             }
 
-            if (!menuVisible)
+            if (state == MenuState.Loading)
             {
                 return;
             }
@@ -48,7 +61,14 @@ namespace ZombieBattles.Presentation.Scenes
 
             if (Input.anyKeyDown)
             {
-                SceneManager.LoadScene(nextSceneName);
+                if (state == MenuState.MainMenu)
+                {
+                    TryLoadExistingGame();
+                }
+                else
+                {
+                    ShowMenu();
+                }
             }
         }
 
@@ -119,7 +139,8 @@ namespace ZombieBattles.Presentation.Scenes
 
         private void ShowMenu()
         {
-            menuVisible = true;
+            state = MenuState.MainMenu;
+            ClearDynamicObjects();
             var loadingLabel = GameObject.Find("Loading Label");
             if (loadingLabel != null)
             {
@@ -132,10 +153,16 @@ namespace ZombieBattles.Presentation.Scenes
 
         private void BuildButton(string objectName, string label, Vector2 center)
         {
+            BuildButton(objectName, label, center, buttonSize);
+        }
+
+        private void BuildButton(string objectName, string label, Vector2 center, Vector2 size)
+        {
             var sprite = LoadSprite(buttonResourcePath);
             if (sprite != null)
             {
                 var button = new GameObject(objectName, typeof(SpriteRenderer));
+                dynamicObjects.Add(button);
                 button.transform.position = new Vector3(center.x, center.y, -1);
 
                 var renderer = button.GetComponent<SpriteRenderer>();
@@ -145,20 +172,21 @@ namespace ZombieBattles.Presentation.Scenes
                 if (sprite.bounds.size.x > 0 && sprite.bounds.size.y > 0)
                 {
                     button.transform.localScale = new Vector3(
-                        buttonSize.x / sprite.bounds.size.x,
-                        buttonSize.y / sprite.bounds.size.y,
+                        size.x / sprite.bounds.size.x,
+                        size.y / sprite.bounds.size.y,
                         1);
                 }
             }
 
             var textObject = new GameObject(label, typeof(TextMesh));
+            dynamicObjects.Add(textObject);
             textObject.transform.position = new Vector3(center.x, center.y + 0.02f, -2);
 
             var text = textObject.GetComponent<TextMesh>();
             text.anchor = TextAnchor.MiddleCenter;
             text.alignment = TextAlignment.Center;
             text.fontSize = 64;
-            text.characterSize = 0.052f;
+            text.characterSize = size.x < 2f ? 0.036f : 0.052f;
             text.color = Color.white;
             text.text = label;
         }
@@ -166,19 +194,127 @@ namespace ZombieBattles.Presentation.Scenes
         private void HandlePointer(Vector3 worldPosition)
         {
             var point = new Vector2(worldPosition.x, worldPosition.y);
-            if (IsInsideButton(point, startButtonCenter) || IsInsideButton(point, loadButtonCenter))
+            if (state == MenuState.MainMenu)
             {
-                SceneManager.LoadScene(nextSceneName);
+                if (IsInsideButton(point, startButtonCenter, buttonSize))
+                {
+                    TryStartNewGame();
+                    return;
+                }
+
+                if (IsInsideButton(point, loadButtonCenter, buttonSize))
+                {
+                    TryLoadExistingGame();
+                }
+
+                return;
+            }
+
+            if (state == MenuState.ResetWarning)
+            {
+                if (IsInsideButton(point, confirmButtonCenter, smallButtonSize))
+                {
+                    StartNewGame();
+                    return;
+                }
+
+                if (IsInsideButton(point, cancelButtonCenter, smallButtonSize))
+                {
+                    ShowMenu();
+                }
+
+                return;
+            }
+
+            if (state == MenuState.NoSaveWarning)
+            {
+                ShowMenu();
             }
         }
 
-        private bool IsInsideButton(Vector2 point, Vector2 center)
+        private bool IsInsideButton(Vector2 point, Vector2 center, Vector2 size)
         {
-            var halfSize = buttonSize * 0.5f;
+            var halfSize = size * 0.5f;
             return point.x >= center.x - halfSize.x
                 && point.x <= center.x + halfSize.x
                 && point.y >= center.y - halfSize.y
                 && point.y <= center.y + halfSize.y;
+        }
+
+        private void TryStartNewGame()
+        {
+            if (SimpleSaveService.HasSave())
+            {
+                ShowResetWarning();
+                return;
+            }
+
+            StartNewGame();
+        }
+
+        private void StartNewGame()
+        {
+            SimpleSaveService.StartNewGame();
+            SceneManager.LoadScene(nextSceneName);
+        }
+
+        private void TryLoadExistingGame()
+        {
+            var save = SimpleSaveService.Load();
+            if (save == null)
+            {
+                ShowNoSaveWarning();
+                return;
+            }
+
+            SceneManager.LoadScene(string.IsNullOrEmpty(save.currentScene) ? nextSceneName : save.currentScene);
+        }
+
+        private void ShowResetWarning()
+        {
+            state = MenuState.ResetWarning;
+            ClearDynamicObjects();
+            BuildTextLine("Reiniciar progreso", new Vector3(0, -0.52f, -2), 0.06f, 64, new Color(1f, 0.92f, 0.45f));
+            BuildTextLine("Esto borrara tu progreso local provisional.", new Vector3(0, -0.95f, -2), 0.04f, 44, Color.white);
+            BuildButton("Confirm Reset Button", "SI", confirmButtonCenter, smallButtonSize);
+            BuildButton("Cancel Reset Button", "NO", cancelButtonCenter, smallButtonSize);
+        }
+
+        private void ShowNoSaveWarning()
+        {
+            state = MenuState.NoSaveWarning;
+            ClearDynamicObjects();
+            BuildTextLine("No hay partida guardada", new Vector3(0, -0.65f, -2), 0.06f, 64, new Color(1f, 0.92f, 0.45f));
+            BuildTextLine("Crea una partida nueva para empezar.", new Vector3(0, -1.1f, -2), 0.04f, 44, Color.white);
+            BuildTextLine("Toca o presiona una tecla para volver.", new Vector3(0, -1.65f, -2), 0.035f, 38, new Color(0.75f, 1f, 0.78f));
+        }
+
+        private void BuildTextLine(string content, Vector3 position, float characterSize, int fontSize, Color color)
+        {
+            var label = new GameObject(content, typeof(TextMesh));
+            dynamicObjects.Add(label);
+            label.transform.position = position;
+
+            var text = label.GetComponent<TextMesh>();
+            text.anchor = TextAnchor.MiddleCenter;
+            text.alignment = TextAlignment.Center;
+            text.fontSize = fontSize;
+            text.characterSize = characterSize;
+            text.color = color;
+            text.text = content;
+        }
+
+        private void ClearDynamicObjects()
+        {
+            foreach (var target in dynamicObjects)
+            {
+                if (target != null)
+                {
+                    Destroy(target);
+                }
+            }
+
+            dynamicObjects.Clear();
         }
 
         private Sprite LoadSplashSprite()

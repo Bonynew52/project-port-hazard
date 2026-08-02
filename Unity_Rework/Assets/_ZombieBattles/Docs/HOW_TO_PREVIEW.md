@@ -5,7 +5,10 @@
 3. `Boot` loads `ProvisionalStartScreen`.
 4. The provisional start screen briefly displays a placeholder loading message.
 5. It then shows `START NEW GAME` and `LOAD EXISTING GAME`.
-6. Click either button, tap, or press any key to load `ProvisionalTutorial`.
-7. Click, tap, or press any key again to continue to `Main`.
+6. Click `START NEW GAME` to create a simple local save and load `ProvisionalTutorial`.
+7. If a save already exists, `START NEW GAME` shows a provisional reset warning.
+8. Click `LOAD EXISTING GAME` to continue from the saved scene.
+9. If no save exists, `LOAD EXISTING GAME` shows a provisional no-save message.
+10. In `ProvisionalTutorial`, click, tap, or press any key again to continue to `Main`.
 
 If Unity is currently showing an empty `Untitled` scene, that is just Unity's default empty scene. It is not the remake start screen.
