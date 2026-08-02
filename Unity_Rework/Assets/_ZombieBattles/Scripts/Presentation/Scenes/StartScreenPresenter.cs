@@ -15,7 +15,8 @@ namespace ZombieBattles.Presentation.Scenes
         }
 
         [SerializeField] private string splashResourcePath = "StartScreen/splashPage_iphone";
-        [SerializeField] private string buttonResourcePath = "StartScreen/button_greenAccount_iphone";
+        [SerializeField] private string primaryButtonResourcePath = "UI/Buttons/button_account_green_base";
+        [SerializeField] private string cancelButtonResourcePath = "UI/Buttons/button_account_red_base";
         [SerializeField] private string nextSceneName = "ProvisionalTutorial";
         [SerializeField] private float placeholderLoadSeconds = 0.35f;
 
@@ -147,18 +148,13 @@ namespace ZombieBattles.Presentation.Scenes
                 Destroy(loadingLabel);
             }
 
-            BuildButton("Start New Game Button", "START new GAME", startButtonCenter);
-            BuildButton("Load Existing Game Button", "LOAD EXISTING GAME", loadButtonCenter);
+            BuildButton("Start New Game Button", "START new GAME", startButtonCenter, buttonSize, primaryButtonResourcePath);
+            BuildButton("Load Existing Game Button", "LOAD EXISTING GAME", loadButtonCenter, buttonSize, primaryButtonResourcePath);
         }
 
-        private void BuildButton(string objectName, string label, Vector2 center)
+        private void BuildButton(string objectName, string label, Vector2 center, Vector2 size, string resourcePath)
         {
-            BuildButton(objectName, label, center, buttonSize);
-        }
-
-        private void BuildButton(string objectName, string label, Vector2 center, Vector2 size)
-        {
-            var sprite = LoadButtonSprite();
+            var sprite = LoadSprite(resourcePath);
             if (sprite != null)
             {
                 var shadow = new GameObject(objectName + " Shadow", typeof(SpriteRenderer));
@@ -292,8 +288,8 @@ namespace ZombieBattles.Presentation.Scenes
             ClearDynamicObjects();
             BuildTextLine("Reiniciar progreso", new Vector3(0, -0.52f, -2), 0.06f, 64, new Color(1f, 0.92f, 0.45f));
             BuildTextLine("Esto borrara tu progreso local provisional.", new Vector3(0, -0.95f, -2), 0.04f, 44, Color.white);
-            BuildButton("Confirm Reset Button", "SI", confirmButtonCenter, smallButtonSize);
-            BuildButton("Cancel Reset Button", "NO", cancelButtonCenter, smallButtonSize);
+            BuildButton("Confirm Reset Button", "SI", confirmButtonCenter, smallButtonSize, primaryButtonResourcePath);
+            BuildButton("Cancel Reset Button", "NO", cancelButtonCenter, smallButtonSize, cancelButtonResourcePath);
         }
 
         private void ShowNoSaveWarning()
@@ -338,103 +334,17 @@ namespace ZombieBattles.Presentation.Scenes
             return LoadSprite(splashResourcePath);
         }
 
-        private Sprite LoadButtonSprite()
-        {
-            var sprite = LoadSprite(buttonResourcePath, false);
-            return sprite != null ? sprite : CreateGeneratedButtonSprite();
-        }
-
         private Sprite LoadSprite(string resourcePath)
-        {
-            return LoadSprite(resourcePath, true);
-        }
-
-        private Sprite LoadSprite(string resourcePath, bool warnIfMissing)
         {
             var texture = Resources.Load<Texture2D>(resourcePath);
             if (texture == null)
             {
-                if (warnIfMissing)
-                {
-                    Debug.LogWarning($"Could not load start screen texture at Resources/{resourcePath}.");
-                }
-
+                Debug.LogWarning($"Could not load start screen texture at Resources/{resourcePath}.");
                 return null;
             }
 
             var rect = new Rect(0, 0, texture.width, texture.height);
             return Sprite.Create(texture, rect, new Vector2(0.5f, 0.5f), 100f);
-        }
-
-        private Sprite CreateGeneratedButtonSprite()
-        {
-            const int width = 640;
-            const int height = 104;
-            const int radius = 26;
-            const int border = 5;
-
-            var texture = new Texture2D(width, height, TextureFormat.RGBA32, false);
-            texture.name = "Generated Green Account Button";
-
-            for (var y = 0; y < height; y++)
-            {
-                for (var x = 0; x < width; x++)
-                {
-                    if (!IsInsideRoundedRect(x, y, width, height, radius))
-                    {
-                        texture.SetPixel(x, y, Color.clear);
-                        continue;
-                    }
-
-                    var edge = x < border || x >= width - border || y < border || y >= height - border;
-                    var cornerEdge = IsRoundedCornerBorder(x, y, width, height, radius, border);
-                    if (edge || cornerEdge)
-                    {
-                        texture.SetPixel(x, y, new Color(0.03f, 0.18f, 0.01f, 1f));
-                        continue;
-                    }
-
-                    var t = y / (float)(height - 1);
-                    var baseColor = Color.Lerp(new Color(0.08f, 0.43f, 0.0f), new Color(0.58f, 0.86f, 0.02f), t);
-
-                    if (t > 0.72f)
-                    {
-                        baseColor = Color.Lerp(baseColor, new Color(0.86f, 1f, 0.22f), 0.35f);
-                    }
-
-                    var highlight = y > height * 0.68f && y < height * 0.9f && x > radius && x < width - radius;
-                    if (highlight)
-                    {
-                        baseColor = Color.Lerp(baseColor, Color.white, 0.18f);
-                    }
-
-                    texture.SetPixel(x, y, baseColor);
-                }
-            }
-
-            texture.Apply();
-            var rect = new Rect(0, 0, width, height);
-            return Sprite.Create(texture, rect, new Vector2(0.5f, 0.5f), 100f);
-        }
-
-        private bool IsInsideRoundedRect(int x, int y, int width, int height, int radius)
-        {
-            var cx = Mathf.Clamp(x, radius, width - radius - 1);
-            var cy = Mathf.Clamp(y, radius, height - radius - 1);
-            var dx = x - cx;
-            var dy = y - cy;
-            return dx * dx + dy * dy <= radius * radius;
-        }
-
-        private bool IsRoundedCornerBorder(int x, int y, int width, int height, int radius, int border)
-        {
-            var cx = Mathf.Clamp(x, radius, width - radius - 1);
-            var cy = Mathf.Clamp(y, radius, height - radius - 1);
-            var dx = x - cx;
-            var dy = y - cy;
-            var distanceSquared = dx * dx + dy * dy;
-            var innerRadius = radius - border;
-            return distanceSquared > innerRadius * innerRadius;
         }
     }
 }

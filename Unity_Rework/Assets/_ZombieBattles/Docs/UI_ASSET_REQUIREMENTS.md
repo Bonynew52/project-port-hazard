@@ -9,7 +9,8 @@ This means complex UI must be recreated from screenshots, visible PNG assets, an
 Current reconstructed screen:
 
 - background image: `splashPage_iphone.jpg`
-- primary account button base: `button_greenAccount_iphone.png`
+- primary account button base: `Resources/UI/Buttons/button_account_green_base.png`
+- cancel/destructive button base: `Resources/UI/Buttons/button_account_red_base.png`
 - text drawn in Unity for:
   - `START new GAME`
   - `LOAD EXISTING GAME`
@@ -19,6 +20,7 @@ Current reconstructed screen:
 Assets still worth recreating later:
 
 - `ui_button_account_green_normal`
+- `ui_button_account_red_normal`
 - `ui_button_account_green_pressed`
 - `ui_button_account_green_disabled`
 - `ui_button_account_gloss_highlight`

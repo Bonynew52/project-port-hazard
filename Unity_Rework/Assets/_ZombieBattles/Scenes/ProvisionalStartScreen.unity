@@ -203,6 +203,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   splashResourcePath: StartScreen/splashPage_iphone
-  buttonResourcePath: StartScreen/button_greenAccount_iphone
+  primaryButtonResourcePath: UI/Buttons/button_account_green_base
+  cancelButtonResourcePath: UI/Buttons/button_account_red_base
   nextSceneName: ProvisionalTutorial
   placeholderLoadSeconds: 0.35
