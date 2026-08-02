@@ -1,6 +1,6 @@
 # NIB usage notes
 
-Unity cannot run old iOS `.nib` files directly.
+Unity cannot run old iOS `.nib` files directly, and the visual layout is too opaque to treat them as a reliable screen preview.
 
 They are still useful as reconstruction references. For example, `SplashScreenViewController_iPhone.nib` exposes these useful strings:
 
@@ -19,4 +19,6 @@ This means the Unity start screen should use:
 - `button_greenAccount_iphone.png` for the two account/start buttons.
 - two actions: start new game and load existing game.
 
-Treat `.nib` files as layout/name evidence, not as importable Unity UI.
+Treat `.nib` files as naming evidence, not as importable Unity UI.
+
+For visual reconstruction, screenshots and visible PNG assets are more reliable than `.nib` files.

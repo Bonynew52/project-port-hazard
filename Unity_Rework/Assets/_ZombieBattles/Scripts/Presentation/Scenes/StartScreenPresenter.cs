@@ -19,11 +19,11 @@ namespace ZombieBattles.Presentation.Scenes
         [SerializeField] private string nextSceneName = "ProvisionalTutorial";
         [SerializeField] private float placeholderLoadSeconds = 0.35f;
 
-        private readonly Vector2 startButtonCenter = new Vector2(0, -0.85f);
-        private readonly Vector2 loadButtonCenter = new Vector2(0, -1.8f);
+        private readonly Vector2 startButtonCenter = new Vector2(0, -0.72f);
+        private readonly Vector2 loadButtonCenter = new Vector2(0, -1.58f);
         private readonly Vector2 confirmButtonCenter = new Vector2(-1.15f, -1.65f);
         private readonly Vector2 cancelButtonCenter = new Vector2(1.15f, -1.65f);
-        private readonly Vector2 buttonSize = new Vector2(4.25f, 0.7f);
+        private readonly Vector2 buttonSize = new Vector2(4.95f, 0.78f);
         private readonly Vector2 smallButtonSize = new Vector2(1.85f, 0.52f);
         private readonly System.Collections.Generic.List<GameObject> dynamicObjects = new System.Collections.Generic.List<GameObject>();
         private float loadStartedAt;
@@ -147,7 +147,7 @@ namespace ZombieBattles.Presentation.Scenes
                 Destroy(loadingLabel);
             }
 
-            BuildButton("Start New Game Button", "START NEW GAME", startButtonCenter);
+            BuildButton("Start New Game Button", "START new GAME", startButtonCenter);
             BuildButton("Load Existing Game Button", "LOAD EXISTING GAME", loadButtonCenter);
         }
 
@@ -161,6 +161,15 @@ namespace ZombieBattles.Presentation.Scenes
             var sprite = LoadSprite(buttonResourcePath);
             if (sprite != null)
             {
+                var shadow = new GameObject(objectName + " Shadow", typeof(SpriteRenderer));
+                dynamicObjects.Add(shadow);
+                shadow.transform.position = new Vector3(center.x + 0.04f, center.y - 0.05f, -0.5f);
+
+                var shadowRenderer = shadow.GetComponent<SpriteRenderer>();
+                shadowRenderer.sprite = sprite;
+                shadowRenderer.color = new Color(0, 0, 0, 0.55f);
+                shadowRenderer.sortingOrder = 1;
+
                 var button = new GameObject(objectName, typeof(SpriteRenderer));
                 dynamicObjects.Add(button);
                 button.transform.position = new Vector3(center.x, center.y, -1);
@@ -175,19 +184,26 @@ namespace ZombieBattles.Presentation.Scenes
                         size.x / sprite.bounds.size.x,
                         size.y / sprite.bounds.size.y,
                         1);
+                    shadow.transform.localScale = button.transform.localScale;
                 }
             }
 
-            var textObject = new GameObject(label, typeof(TextMesh));
+            BuildButtonText(label + " Shadow", label, new Vector3(center.x + 0.035f, center.y - 0.035f, -2.1f), Color.black, size);
+            BuildButtonText(label, label, new Vector3(center.x, center.y + 0.02f, -2.2f), Color.white, size);
+        }
+
+        private void BuildButtonText(string objectName, string label, Vector3 position, Color color, Vector2 size)
+        {
+            var textObject = new GameObject(objectName, typeof(TextMesh));
             dynamicObjects.Add(textObject);
-            textObject.transform.position = new Vector3(center.x, center.y + 0.02f, -2);
+            textObject.transform.position = position;
 
             var text = textObject.GetComponent<TextMesh>();
             text.anchor = TextAnchor.MiddleCenter;
             text.alignment = TextAlignment.Center;
             text.fontSize = 64;
-            text.characterSize = size.x < 2f ? 0.036f : 0.052f;
-            text.color = Color.white;
+            text.characterSize = size.x < 2f ? 0.036f : 0.058f;
+            text.color = color;
             text.text = label;
         }
 
