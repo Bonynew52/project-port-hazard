@@ -70,17 +70,10 @@ namespace ZombieBattles.Presentation.Scenes
         private void BuildMap()
         {
             BuildOutlinedText("QUEST MAP ASSET CHECK", new Vector3(0, 2.65f, -1), 0.052f, 56, Color.white, 20);
-            BuildQuestIcon("FARM", "QuestMap/questFarm_iphone", new Vector3(-2.85f, 1.35f, -1), new Vector2(1.35f, 1.1f));
-            BuildQuestIcon("CIRCUS", "QuestMap/questCircus_iphone", new Vector3(-1.45f, 1.35f, -1), new Vector2(1.35f, 1.1f));
-            BuildQuestIcon("CORPORATE", "QuestMap/questCorporate_iphone", new Vector3(0, 1.35f, -1), new Vector2(1.35f, 1.1f));
-            BuildQuestIcon("PIRATES", "QuestMap/questPirate_iphone", new Vector3(1.45f, 1.35f, -1), new Vector2(1.35f, 1.1f));
-            BuildQuestIcon("NINJAS", "QuestMap/questNinja_iphone", new Vector3(2.85f, 1.35f, -1), new Vector2(1.35f, 1.1f));
-            BuildQuestIcon("ROBO", "QuestMap/questRobo_iphone", new Vector3(-2.15f, -0.35f, -1), new Vector2(1.35f, 1.1f));
-            BuildQuestIcon("ALIEN", "QuestMap/questAlien_iphone", new Vector3(-0.72f, -0.35f, -1), new Vector2(1.35f, 1.1f));
-            BuildQuestIcon("PIXEL", "QuestMap/questPixel_iphone", new Vector3(0.72f, -0.35f, -1), new Vector2(1.1f, 1.1f));
-            BuildQuestIcon("TREE", "QuestMap/questTree01_iphone", new Vector3(2.15f, -0.35f, -1), new Vector2(0.9f, 1.15f));
-            BuildQuestIcon("TREE 2", "QuestMap/questTree02_iphone", new Vector3(-0.72f, -2.0f, -1), new Vector2(0.8f, 1.05f));
-            BuildQuestIcon("TREE 3", "QuestMap/questTree03_iphone", new Vector3(0.72f, -2.0f, -1), new Vector2(0.8f, 1.05f));
+            BuildQuestIcon("FARM", "QuestMap/questFarm_iphone", new Vector3(-2.4f, 0.55f, -1), new Vector2(1.65f, 1.35f));
+            BuildQuestIcon("CIRCUS", "QuestMap/questCircus_iphone", new Vector3(-0.8f, 0.55f, -1), new Vector2(1.65f, 1.35f));
+            BuildQuestIcon("NINJA", "QuestMap/questNinja_iphone", new Vector3(0.8f, 0.55f, -1), new Vector2(1.65f, 1.35f));
+            BuildQuestIcon("PIXEL", "QuestMap/questPixel_iphone", new Vector3(2.4f, 0.55f, -1), new Vector2(1.35f, 1.35f));
         }
 
         private void BuildQuestIcon(string label, string resourcePath, Vector3 position, Vector2 targetSize)
