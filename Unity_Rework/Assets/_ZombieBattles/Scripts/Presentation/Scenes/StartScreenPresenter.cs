@@ -1,14 +1,24 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace ZombieBattles.Presentation.Scenes
 {
     public sealed class StartScreenPresenter : MonoBehaviour
     {
         [SerializeField] private string splashResourcePath = "StartScreen/splashPage_iphone";
+        [SerializeField] private string nextSceneName = "ProvisionalTutorial";
 
         private void Awake()
         {
             BuildScreen();
+        }
+
+        private void Update()
+        {
+            if (Input.anyKeyDown || Input.GetMouseButtonDown(0) || Input.touchCount > 0)
+            {
+                SceneManager.LoadScene(nextSceneName);
+            }
         }
 
         private void BuildScreen()
@@ -73,7 +83,7 @@ namespace ZombieBattles.Presentation.Scenes
             text.fontSize = 48;
             text.characterSize = 0.045f;
             text.color = new Color(1f, 0.92f, 0.45f);
-            text.text = "Pantalla inicial provisional";
+            text.text = "Toca o presiona una tecla para comenzar";
         }
 
         private Sprite LoadSplashSprite()

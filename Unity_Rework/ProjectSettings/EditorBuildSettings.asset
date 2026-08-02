@@ -11,4 +11,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_ZombieBattles/Scenes/ProvisionalStartScreen.unity
     guid: 689dd19ccea87444ab01cae080f90f43
+  - enabled: 1
+    path: Assets/_ZombieBattles/Scenes/ProvisionalTutorial.unity
+    guid: e89ab66f750543b08488569600948d60
+  - enabled: 1
+    path: Assets/_ZombieBattles/Scenes/Main.unity
+    guid: 9a4e82f287914c5ca04b3b7f6a124239
   m_configObjects: {}
