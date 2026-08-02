@@ -28,3 +28,5 @@ Thumbs.db
 # Temporary duplicate legacy splash copies; the active start screen uses Resources/StartScreen.
 Assets/_ZombieBattles/Art/Sprites/LegacyImported/splashPage_iphone.jpg
 Assets/_ZombieBattles/Art/Sprites/LegacyImported/splashPage_iphone5.jpg
+Assets/_ZombieBattles/Art/Sprites/LegacyImported/splashPage_iphone.jpg.meta
+Assets/_ZombieBattles/Art/Sprites/LegacyImported/splashPage_iphone5.jpg.meta
