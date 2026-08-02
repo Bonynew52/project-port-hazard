@@ -12,18 +12,12 @@ namespace ZombieBattles.Logic.Save
 
         public static bool HasSave()
         {
-            return File.Exists(SavePath);
+            return ReadSaveFile() != null;
         }
 
         public static SimpleSaveData Load()
         {
-            if (!HasSave())
-            {
-                return null;
-            }
-
-            var json = File.ReadAllText(SavePath);
-            var data = JsonUtility.FromJson<SimpleSaveData>(json);
+            var data = ReadSaveFile();
             if (data == null)
             {
                 return null;
@@ -39,6 +33,14 @@ namespace ZombieBattles.Logic.Save
             }
 
             return data;
+        }
+
+        public static void DeleteSave()
+        {
+            if (File.Exists(SavePath))
+            {
+                File.Delete(SavePath);
+            }
         }
 
         public static SimpleSaveData StartNewGame()
@@ -69,6 +71,31 @@ namespace ZombieBattles.Logic.Save
 
             var json = JsonUtility.ToJson(data, true);
             File.WriteAllText(SavePath, json);
+        }
+
+        private static SimpleSaveData ReadSaveFile()
+        {
+            if (!File.Exists(SavePath))
+            {
+                return null;
+            }
+
+            try
+            {
+                var json = File.ReadAllText(SavePath);
+                var data = JsonUtility.FromJson<SimpleSaveData>(json);
+                if (data == null || data.version <= 0)
+                {
+                    return null;
+                }
+
+                return data;
+            }
+            catch (Exception exception)
+            {
+                Debug.LogWarning("Could not read local save file. It will be ignored. " + exception.Message);
+                return null;
+            }
         }
     }
 }

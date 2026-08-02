@@ -32,6 +32,14 @@ File name:
   - Old prototype saves pointing at `ProvisionalTutorial` or `Main` are migrated to `QuestMap`.
   - Shows a provisional message if there is no save yet.
 
+- Invalid or unreadable save files are ignored instead of being treated as existing progress.
+
+## Clean local test
+
+For a completely clean local test, delete:
+
+`C:/Users/crist/AppData/LocalLow/Bonynew52/Project Port Hazard/project_port_hazard_save.json`
+
 ## Scope
 
 This is intentionally small. It does not yet support:
