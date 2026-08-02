@@ -45,7 +45,7 @@ Needed later:
 
 ## Tutorial assets
 
-Current version is a neutral placeholder.
+Current tutorial starts inside `QuestMap` for a new game. The old standalone `ProvisionalTutorial` scene remains only as a spare placeholder.
 
 Needed later:
 
@@ -56,6 +56,27 @@ Needed later:
 - tutorial spotlight or dim overlay
 - tutorial next/continue button
 - tutorial step marker
+
+## Quest Map assets
+
+Current reconstructed screen:
+
+- sky/farm background layers from `Backgrounds_Worlds`
+- quest map clouds, grass, tree marker, mountain marker, and farm image from `Quest_Map`
+- provisional speech bubble panel
+- provisional stone bases for bottom navigation tabs
+- text drawn in Unity for the map title, HUD values, bottom tab labels, and tutorial dialogue
+
+Needed later:
+
+- exact quest map background/fill grass
+- separate guide character sprite and pitchfork pose, if present
+- original speech bubble frame and arrow/continue marker
+- bottom navigation tombstone bases if different from the provisional base
+- bottom navigation icons for `BATTLE`, `MESSAGES`, `SHOP`, `FRIENDS`, and `CARDS`
+- top HUD resource icons and plus buttons
+- lock icon/node art for blocked quest locations
+- click/tap zones for each map feature
 
 ## Card UI assets
 

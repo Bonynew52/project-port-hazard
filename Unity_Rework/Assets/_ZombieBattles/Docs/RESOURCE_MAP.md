@@ -44,6 +44,32 @@ Tutorial placeholder:
 - `Resources/Tutorial/tutorialHand_fr01_iphone.png`
 - `Resources/Tutorial/arrowTutorial_iphone.png`
 
+Quest Map prototype:
+
+- `Resources/QuestMap/farm_SkyBack_iphone.png`
+- `Resources/QuestMap/farm_MidgroundBase_iphone.png`
+- `Resources/QuestMap/questCloud01_iphone.png`
+- `Resources/QuestMap/questCloud02_iphone.png`
+- `Resources/QuestMap/questFarm_iphone.png`
+- `Resources/QuestMap/questGrass_iphone.png`
+- `Resources/QuestMap/questTree01_iphone.png`
+- `Resources/QuestMap/questMt01_iphone.png`
+- `Resources/QuestMap/hud_top_frame_full_background_iphone.png`
+- `Resources/QuestMap/hud_top_frame_full_background_energy_iphone.png`
+- `Resources/QuestMap/hud_top_frame_full_background_brains_iphone.png`
+- `Resources/QuestMap/hud_top_frame_full_background_xp_iphone.png`
+- `Resources/UI/Panels/speech_bubble_white.png`
+- `Resources/UI/Panels/bottom_tab_stone_base.png`
+
+Quest Map assets still missing or pending exact placement:
+
+- exact full background/fill grass for the quest map
+- original speech bubble frame, if it exists outside `.nib`
+- farm guide character as a separate sprite, if available
+- bottom tab icons for `BATTLE`, `MESSAGES`, `SHOP`, `FRIENDS`, and `CARDS`
+- top HUD icons for level, coins, brains, energy, shovel/weapon count, meat, and settings
+- locked node/building state art and click zones
+
 ## When a manual is needed
 
 Some resources are simple single images. I can usually place these directly.

@@ -23,7 +23,22 @@ namespace ZombieBattles.Logic.Save
             }
 
             var json = File.ReadAllText(SavePath);
-            return JsonUtility.FromJson<SimpleSaveData>(json);
+            var data = JsonUtility.FromJson<SimpleSaveData>(json);
+            if (data == null)
+            {
+                return null;
+            }
+
+            if (string.IsNullOrEmpty(data.currentScene)
+                || data.currentScene == "ProvisionalTutorial"
+                || data.currentScene == "Main")
+            {
+                data.currentScene = "QuestMap";
+                data.tutorialCompleted = true;
+                Save(data);
+            }
+
+            return data;
         }
 
         public static SimpleSaveData StartNewGame()
@@ -32,7 +47,9 @@ namespace ZombieBattles.Logic.Save
             var data = new SimpleSaveData
             {
                 tutorialStarted = true,
-                currentScene = "ProvisionalTutorial",
+                tutorialCompleted = false,
+                questMapTutorialStep = 0,
+                currentScene = "QuestMap",
                 createdUtc = now,
                 updatedUtc = now
             };

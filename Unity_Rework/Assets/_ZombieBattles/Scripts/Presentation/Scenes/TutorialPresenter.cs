@@ -5,7 +5,7 @@ namespace ZombieBattles.Presentation.Scenes
 {
     public sealed class TutorialPresenter : MonoBehaviour
     {
-        [SerializeField] private string nextSceneName = "Main";
+        [SerializeField] private string nextSceneName = "QuestMap";
 
         private void Awake()
         {

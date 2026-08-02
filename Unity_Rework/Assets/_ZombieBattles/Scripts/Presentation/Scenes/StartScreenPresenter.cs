@@ -17,7 +17,7 @@ namespace ZombieBattles.Presentation.Scenes
         [SerializeField] private string splashResourcePath = "StartScreen/splashPage_iphone";
         [SerializeField] private string primaryButtonResourcePath = "UI/Buttons/button_account_green_base";
         [SerializeField] private string cancelButtonResourcePath = "UI/Buttons/button_account_red_base";
-        [SerializeField] private string nextSceneName = "ProvisionalTutorial";
+        [SerializeField] private string nextSceneName = "QuestMap";
         [SerializeField] private float placeholderLoadSeconds = 0.35f;
 
         private readonly Vector2 startButtonCenter = new Vector2(0, -0.72f);

@@ -202,4 +202,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8b9de3e0c5a4ad4a8ac353410113dc8, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  nextSceneName: Main
+  nextSceneName: QuestMap

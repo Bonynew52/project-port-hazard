@@ -14,6 +14,8 @@ File name:
 
 - `version`: save format version.
 - `tutorialStarted`: whether the tutorial flow has been started.
+- `tutorialCompleted`: whether the Quest Map tutorial has been completed.
+- `questMapTutorialStep`: current tutorial step inside the Quest Map.
 - `currentScene`: scene to continue from.
 - `createdUtc`: first creation time.
 - `updatedUtc`: last write time.
@@ -21,11 +23,13 @@ File name:
 ## Current behavior
 
 - `START NEW GAME`
-  - Creates a new local save if none exists.
+  - Creates a new local save pointing at `QuestMap`.
+  - Starts the tutorial inside `QuestMap`.
   - If a save exists, shows a provisional warning before resetting progress.
 
 - `LOAD EXISTING GAME`
   - Loads the saved `currentScene` if a save exists.
+  - Old prototype saves pointing at `ProvisionalTutorial` or `Main` are migrated to `QuestMap`.
   - Shows a provisional message if there is no save yet.
 
 ## Scope
