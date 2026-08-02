@@ -9,7 +9,7 @@ namespace ZombieBattles.Logic.Save
         public bool tutorialStarted;
         public bool tutorialCompleted;
         public int questMapTutorialStep;
-        public string currentScene = "QuestMap";
+        public string currentScene = "ImagePreview";
         public string createdUtc;
         public string updatedUtc;
     }

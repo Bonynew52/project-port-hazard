@@ -15,6 +15,9 @@ EditorBuildSettings:
     path: Assets/_ZombieBattles/Scenes/ProvisionalTutorial.unity
     guid: e89ab66f750543b08488569600948d60
   - enabled: 1
+    path: Assets/_ZombieBattles/Scenes/ImagePreview.unity
+    guid: 5ef5ab383f8e4f35b4d6f57b7ac49de8
+  - enabled: 1
     path: Assets/_ZombieBattles/Scenes/QuestMap.unity
     guid: 35b83877cfda431fb2b17d55f865be5ec
   - enabled: 1

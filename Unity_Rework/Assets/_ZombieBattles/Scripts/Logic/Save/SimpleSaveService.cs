@@ -25,9 +25,10 @@ namespace ZombieBattles.Logic.Save
 
             if (string.IsNullOrEmpty(data.currentScene)
                 || data.currentScene == "ProvisionalTutorial"
-                || data.currentScene == "Main")
+                || data.currentScene == "Main"
+                || data.currentScene == "QuestMap")
             {
-                data.currentScene = "QuestMap";
+                data.currentScene = "ImagePreview";
                 data.tutorialCompleted = true;
                 Save(data);
             }
@@ -51,7 +52,7 @@ namespace ZombieBattles.Logic.Save
                 tutorialStarted = true,
                 tutorialCompleted = false,
                 questMapTutorialStep = 0,
-                currentScene = "QuestMap",
+                currentScene = "ImagePreview",
                 createdUtc = now,
                 updatedUtc = now
             };

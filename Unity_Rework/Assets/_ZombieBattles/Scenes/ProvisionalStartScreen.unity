@@ -205,5 +205,5 @@ MonoBehaviour:
   splashResourcePath: StartScreen/splashPage_iphone
   primaryButtonResourcePath: UI/Buttons/button_account_green_base
   cancelButtonResourcePath: UI/Buttons/button_account_red_base
-  nextSceneName: QuestMap
+  nextSceneName: ImagePreview
   placeholderLoadSeconds: 0.35
