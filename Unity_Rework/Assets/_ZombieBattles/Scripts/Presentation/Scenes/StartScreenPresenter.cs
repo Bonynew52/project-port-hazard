@@ -60,15 +60,31 @@ namespace ZombieBattles.Presentation.Scenes
                 return;
             }
 
-            if (Input.anyKeyDown)
+            if (IsConfirmKeyPressed() || IsCancelKeyPressed())
             {
-                if (state == MenuState.MainMenu)
+                if (state == MenuState.ResetWarning)
                 {
-                    TryLoadExistingGame();
+                    if (IsConfirmKeyPressed())
+                    {
+                        StartNewGame();
+                    }
+                    else
+                    {
+                        ShowMenu();
+                    }
+
+                    return;
                 }
-                else
+
+                if (state == MenuState.NoSaveWarning)
                 {
                     ShowMenu();
+                    return;
+                }
+
+                if (state == MenuState.MainMenu && IsConfirmKeyPressed())
+                {
+                    TryLoadExistingGame();
                 }
             }
         }
@@ -135,7 +151,7 @@ namespace ZombieBattles.Presentation.Scenes
             text.fontSize = 48;
             text.characterSize = 0.045f;
             text.color = new Color(1f, 0.92f, 0.45f);
-            text.text = "Cargando assets...";
+            text.text = "LOADING ASSETS...";
         }
 
         private void ShowMenu()
@@ -148,7 +164,7 @@ namespace ZombieBattles.Presentation.Scenes
                 Destroy(loadingLabel);
             }
 
-            BuildButton("Start New Game Button", "START new GAME", startButtonCenter, buttonSize, primaryButtonResourcePath);
+            BuildButton("Start New Game Button", "START NEW GAME", startButtonCenter, buttonSize, primaryButtonResourcePath);
             BuildButton("Load Existing Game Button", "LOAD EXISTING GAME", loadButtonCenter, buttonSize, primaryButtonResourcePath);
         }
 
@@ -289,9 +305,9 @@ namespace ZombieBattles.Presentation.Scenes
         {
             state = MenuState.ResetWarning;
             ClearDynamicObjects();
-            BuildTextLine("Reiniciar progreso", new Vector3(0, -0.52f, -2), 0.06f, 64, new Color(1f, 0.92f, 0.45f));
-            BuildTextLine("Esto borrara tu progreso local provisional.", new Vector3(0, -0.95f, -2), 0.04f, 44, Color.white);
-            BuildButton("Confirm Reset Button", "SI", confirmButtonCenter, smallButtonSize, primaryButtonResourcePath);
+            BuildTextLine("RESET PROGRESS", new Vector3(0, -0.52f, -2), 0.06f, 64, new Color(1f, 0.92f, 0.45f));
+            BuildTextLine("THIS WILL DELETE YOUR LOCAL PROTOTYPE SAVE.", new Vector3(0, -0.95f, -2), 0.04f, 44, Color.white);
+            BuildButton("Confirm Reset Button", "YES", confirmButtonCenter, smallButtonSize, primaryButtonResourcePath);
             BuildButton("Cancel Reset Button", "NO", cancelButtonCenter, smallButtonSize, cancelButtonResourcePath);
         }
 
@@ -299,9 +315,9 @@ namespace ZombieBattles.Presentation.Scenes
         {
             state = MenuState.NoSaveWarning;
             ClearDynamicObjects();
-            BuildTextLine("No hay partida guardada", new Vector3(0, -0.65f, -2), 0.06f, 64, new Color(1f, 0.92f, 0.45f));
-            BuildTextLine("Crea una partida nueva para empezar.", new Vector3(0, -1.1f, -2), 0.04f, 44, Color.white);
-            BuildTextLine("Toca o presiona una tecla para volver.", new Vector3(0, -1.65f, -2), 0.035f, 38, new Color(0.75f, 1f, 0.78f));
+            BuildTextLine("NO SAVED GAME", new Vector3(0, -0.65f, -2), 0.06f, 64, new Color(1f, 0.92f, 0.45f));
+            BuildTextLine("START A NEW GAME TO CONTINUE.", new Vector3(0, -1.1f, -2), 0.04f, 44, Color.white);
+            BuildTextLine("PRESS ENTER, SPACE, OR CLICK TO GO BACK.", new Vector3(0, -1.65f, -2), 0.035f, 38, new Color(0.75f, 1f, 0.78f));
         }
 
         private void BuildTextLine(string content, Vector3 position, float characterSize, int fontSize, Color color)
@@ -333,6 +349,19 @@ namespace ZombieBattles.Presentation.Scenes
             }
 
             dynamicObjects.Clear();
+        }
+
+        private bool IsConfirmKeyPressed()
+        {
+            return Input.GetKeyDown(KeyCode.Return)
+                || Input.GetKeyDown(KeyCode.KeypadEnter)
+                || Input.GetKeyDown(KeyCode.Space);
+        }
+
+        private bool IsCancelKeyPressed()
+        {
+            return Input.GetKeyDown(KeyCode.Escape)
+                || Input.GetKeyDown(KeyCode.Backspace);
         }
 
         private Sprite LoadSplashSprite()

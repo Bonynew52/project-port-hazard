@@ -9,6 +9,7 @@
 7. If a save already exists, `START NEW GAME` shows a provisional reset warning.
 8. Click `LOAD EXISTING GAME` to continue from the saved scene.
 9. If no save exists, `LOAD EXISTING GAME` shows a provisional no-save message.
-10. In `ProvisionalTutorial`, click, tap, or press any key again to continue to `Main`.
+10. Keyboard advance is limited to Enter or Space. Escape/Backspace cancel reset prompts.
+11. In `ProvisionalTutorial`, click, tap, Enter, or Space to continue to `Main`.
 
 If Unity is currently showing an empty `Untitled` scene, that is just Unity's default empty scene. It is not the remake start screen.

@@ -15,7 +15,11 @@ namespace ZombieBattles.Presentation.Scenes
 
         private void Update()
         {
-            if (Input.anyKeyDown || Input.GetMouseButtonDown(0) || Input.touchCount > 0)
+            if (Input.GetKeyDown(KeyCode.Return)
+                || Input.GetKeyDown(KeyCode.KeypadEnter)
+                || Input.GetKeyDown(KeyCode.Space)
+                || Input.GetMouseButtonDown(0)
+                || Input.touchCount > 0)
             {
                 SceneManager.LoadScene(nextSceneName);
             }
@@ -45,9 +49,9 @@ namespace ZombieBattles.Presentation.Scenes
 
         private void BuildText()
         {
-            BuildTextLine("Tutorial pendiente", new Vector3(0, 0.35f, -2), 0.08f, 72, new Color(1f, 0.92f, 0.45f));
-            BuildTextLine("Esperando el flujo definitivo.", new Vector3(0, -0.15f, -2), 0.05f, 48, Color.white);
-            BuildTextLine("Toca o presiona una tecla para continuar.", new Vector3(0, -2.65f, -2), 0.042f, 44, new Color(0.75f, 1f, 0.78f));
+            BuildTextLine("TUTORIAL PENDING", new Vector3(0, 0.35f, -2), 0.08f, 72, new Color(1f, 0.92f, 0.45f));
+            BuildTextLine("WAITING FOR THE FINAL FLOW.", new Vector3(0, -0.15f, -2), 0.05f, 48, Color.white);
+            BuildTextLine("PRESS ENTER, SPACE, OR CLICK TO CONTINUE.", new Vector3(0, -2.65f, -2), 0.042f, 44, new Color(0.75f, 1f, 0.78f));
         }
 
         private void BuildTextLine(string content, Vector3 position, float characterSize, int fontSize, Color color)

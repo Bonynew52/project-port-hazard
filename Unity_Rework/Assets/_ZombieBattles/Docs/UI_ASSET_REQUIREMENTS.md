@@ -12,7 +12,7 @@ Current reconstructed screen:
 - primary account button base: `Resources/UI/Buttons/button_account_green_base.png`
 - cancel/destructive button base: `Resources/UI/Buttons/button_account_red_base.png`
 - text drawn in Unity for:
-  - `START new GAME`
+  - `START NEW GAME`
   - `LOAD EXISTING GAME`
 - button shadow: generated in Unity by tinting the button sprite black
 - text shadow: generated in Unity with an offset `TextMesh`
