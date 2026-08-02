@@ -201,6 +201,9 @@ namespace ZombieBattles.Presentation.Scenes
             text.characterSize = size.x < 2f ? 0.036f : 0.058f;
             text.color = color;
             text.text = label;
+
+            var renderer = textObject.GetComponent<MeshRenderer>();
+            renderer.sortingOrder = color == Color.black ? 4 : 5;
         }
 
         private void HandlePointer(Vector3 worldPosition)
@@ -314,6 +317,9 @@ namespace ZombieBattles.Presentation.Scenes
             text.characterSize = characterSize;
             text.color = color;
             text.text = content;
+
+            var renderer = label.GetComponent<MeshRenderer>();
+            renderer.sortingOrder = 5;
         }
 
         private void ClearDynamicObjects()
