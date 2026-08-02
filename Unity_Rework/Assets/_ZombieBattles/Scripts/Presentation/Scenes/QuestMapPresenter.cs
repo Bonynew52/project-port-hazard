@@ -31,9 +31,6 @@ namespace ZombieBattles.Presentation.Scenes
 
             EnsureCamera();
             BuildMap();
-            BuildHud();
-            BuildBottomTabs();
-            BuildTutorialIfNeeded();
         }
 
         private void Update()
@@ -65,51 +62,31 @@ namespace ZombieBattles.Presentation.Scenes
             }
 
             camera.clearFlags = CameraClearFlags.SolidColor;
-            camera.backgroundColor = new Color(0.11f, 0.63f, 0.78f);
+            camera.backgroundColor = Color.black;
             camera.orthographic = true;
             camera.orthographicSize = 3.2f;
         }
 
         private void BuildMap()
         {
-            BuildSprite("Sky", "QuestMap/farm_SkyBack_iphone", new Vector3(0, 0.75f, 2), new Vector2(8.4f, 5.1f), 0);
-            BuildSprite("Ground Fill", "QuestMap/farm_MidgroundBase_iphone", new Vector3(0, -1.05f, 1.8f), new Vector2(8.4f, 3.2f), 1);
-            BuildSprite("Cloud Left", "QuestMap/questCloud01_iphone", new Vector3(-1.9f, 1.86f, 1.6f), new Vector2(2.6f, 0.75f), 2);
-            BuildSprite("Cloud Right", "QuestMap/questCloud02_iphone", new Vector3(2.35f, 1.55f, 1.6f), new Vector2(2.15f, 0.65f), 2);
-            BuildSprite("Farm", "QuestMap/questFarm_iphone", new Vector3(0.2f, -0.35f, 1.3f), new Vector2(3.2f, 2.55f), 3);
-            BuildSprite("Mountain Marker", "QuestMap/questMt01_iphone", new Vector3(3.15f, -0.38f, 1.1f), new Vector2(1.45f, 1.15f), 4);
-            BuildSprite("Tree Marker", "QuestMap/questTree01_iphone", new Vector3(-2.7f, -0.55f, 1.1f), new Vector2(1.0f, 1.35f), 4);
-            BuildSprite("Grass Foreground", "QuestMap/questGrass_iphone", new Vector3(0, -2.63f, 1), new Vector2(8.7f, 0.6f), 8);
-
-            BuildOutlinedText("1. OLD MCDONNELL'S FARM", new Vector3(0, 2.05f, -1), 0.067f, 72, Color.white, 20);
+            BuildOutlinedText("QUEST MAP ASSET CHECK", new Vector3(0, 2.65f, -1), 0.052f, 56, Color.white, 20);
+            BuildQuestIcon("FARM", "QuestMap/questFarm_iphone", new Vector3(-2.85f, 1.35f, -1), new Vector2(1.35f, 1.1f));
+            BuildQuestIcon("CIRCUS", "QuestMap/questCircus_iphone", new Vector3(-1.45f, 1.35f, -1), new Vector2(1.35f, 1.1f));
+            BuildQuestIcon("CORPORATE", "QuestMap/questCorporate_iphone", new Vector3(0, 1.35f, -1), new Vector2(1.35f, 1.1f));
+            BuildQuestIcon("PIRATES", "QuestMap/questPirate_iphone", new Vector3(1.45f, 1.35f, -1), new Vector2(1.35f, 1.1f));
+            BuildQuestIcon("NINJAS", "QuestMap/questNinja_iphone", new Vector3(2.85f, 1.35f, -1), new Vector2(1.35f, 1.1f));
+            BuildQuestIcon("ROBO", "QuestMap/questRobo_iphone", new Vector3(-2.15f, -0.35f, -1), new Vector2(1.35f, 1.1f));
+            BuildQuestIcon("ALIEN", "QuestMap/questAlien_iphone", new Vector3(-0.72f, -0.35f, -1), new Vector2(1.35f, 1.1f));
+            BuildQuestIcon("PIXEL", "QuestMap/questPixel_iphone", new Vector3(0.72f, -0.35f, -1), new Vector2(1.1f, 1.1f));
+            BuildQuestIcon("TREE", "QuestMap/questTree01_iphone", new Vector3(2.15f, -0.35f, -1), new Vector2(0.9f, 1.15f));
+            BuildQuestIcon("TREE 2", "QuestMap/questTree02_iphone", new Vector3(-0.72f, -2.0f, -1), new Vector2(0.8f, 1.05f));
+            BuildQuestIcon("TREE 3", "QuestMap/questTree03_iphone", new Vector3(0.72f, -2.0f, -1), new Vector2(0.8f, 1.05f));
         }
 
-        private void BuildHud()
+        private void BuildQuestIcon(string label, string resourcePath, Vector3 position, Vector2 targetSize)
         {
-            BuildHudSlot("LV 1", "QuestMap/hud_top_frame_full_background_xp_iphone", -3.55f, new Color(0.8f, 1f, 0.72f));
-            BuildHudSlot("0", "QuestMap/hud_top_frame_full_background_iphone", -2.25f, Color.white);
-            BuildHudSlot("150", "QuestMap/hud_top_frame_full_background_brains_iphone", -0.95f, new Color(1f, 0.75f, 1f));
-            BuildHudSlot("22/22", "QuestMap/hud_top_frame_full_background_energy_iphone", 0.65f, new Color(0.65f, 0.9f, 1f));
-            BuildHudSlot("3/3", "QuestMap/hud_top_frame_full_background_iphone", 2.05f, new Color(1f, 0.6f, 0.48f));
-            BuildHudSlot("0", "QuestMap/hud_top_frame_full_background_iphone", 3.45f, new Color(1f, 0.83f, 0.6f));
-        }
-
-        private void BuildHudSlot(string text, string resourcePath, float x, Color color)
-        {
-            BuildSprite("HUD " + text, resourcePath, new Vector3(x, 2.83f, -0.5f), new Vector2(1.15f, 0.34f), 30);
-            BuildOutlinedText(text, new Vector3(x + 0.22f, 2.84f, -1), 0.035f, 42, color, 40);
-        }
-
-        private void BuildBottomTabs()
-        {
-            var labels = new[] { "BATTLE", "MESSAGES", "SHOP", "FRIENDS", "CARDS" };
-            var xs = new[] { -3.25f, -1.62f, 0f, 1.62f, 3.25f };
-
-            for (var i = 0; i < labels.Length; i++)
-            {
-                BuildSprite(labels[i] + " Tab", "UI/Panels/bottom_tab_stone_base", new Vector3(xs[i], -2.43f, -0.2f), new Vector2(1.08f, 0.88f), 35);
-                BuildOutlinedText(labels[i], new Vector3(xs[i], -2.68f, -1), 0.038f, 44, Color.white, 45);
-            }
+            BuildSprite(label, resourcePath, position, targetSize, 10);
+            BuildOutlinedText(label, position + new Vector3(0, -0.74f, -0.1f), 0.03f, 34, Color.white, 20);
         }
 
         private void BuildTutorialIfNeeded()
