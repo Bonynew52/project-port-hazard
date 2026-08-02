@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace ZombieBattles.Presentation.Scenes
 {
@@ -14,42 +13,65 @@ namespace ZombieBattles.Presentation.Scenes
 
         private void BuildScreen()
         {
-            var canvasObject = new GameObject("Start Screen Canvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
-            var canvas = canvasObject.GetComponent<Canvas>();
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            EnsureCamera();
+            BuildSplash();
+            BuildLabel();
+        }
 
-            var scaler = canvasObject.GetComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(960, 640);
-            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
-            scaler.matchWidthOrHeight = 0.5f;
+        private void EnsureCamera()
+        {
+            if (Camera.main != null)
+            {
+                Camera.main.clearFlags = CameraClearFlags.SolidColor;
+                Camera.main.backgroundColor = Color.black;
+                Camera.main.orthographic = true;
+                Camera.main.orthographicSize = 3.2f;
+                return;
+            }
 
-            var background = new GameObject("Legacy Splash", typeof(RectTransform), typeof(Image));
-            background.transform.SetParent(canvasObject.transform, false);
-            var backgroundRect = background.GetComponent<RectTransform>();
-            backgroundRect.anchorMin = Vector2.zero;
-            backgroundRect.anchorMax = Vector2.one;
-            backgroundRect.offsetMin = Vector2.zero;
-            backgroundRect.offsetMax = Vector2.zero;
+            var cameraObject = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener));
+            cameraObject.tag = "MainCamera";
+            cameraObject.transform.position = new Vector3(0, 0, -10);
 
-            var image = background.GetComponent<Image>();
-            image.color = Color.white;
-            image.sprite = LoadSplashSprite();
-            image.preserveAspect = true;
+            var camera = cameraObject.GetComponent<Camera>();
+            camera.clearFlags = CameraClearFlags.SolidColor;
+            camera.backgroundColor = Color.black;
+            camera.orthographic = true;
+            camera.orthographicSize = 3.2f;
+        }
 
-            var label = new GameObject("Provisional Label", typeof(RectTransform), typeof(Text));
-            label.transform.SetParent(canvasObject.transform, false);
-            var labelRect = label.GetComponent<RectTransform>();
-            labelRect.anchorMin = new Vector2(0.5f, 0);
-            labelRect.anchorMax = new Vector2(0.5f, 0);
-            labelRect.pivot = new Vector2(0.5f, 0);
-            labelRect.anchoredPosition = new Vector2(0, 28);
-            labelRect.sizeDelta = new Vector2(720, 64);
+        private void BuildSplash()
+        {
+            var sprite = LoadSplashSprite();
+            if (sprite == null)
+            {
+                return;
+            }
 
-            var text = label.GetComponent<Text>();
-            text.alignment = TextAnchor.MiddleCenter;
-            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            text.fontSize = 24;
+            var splash = new GameObject("Legacy Splash", typeof(SpriteRenderer));
+            var renderer = splash.GetComponent<SpriteRenderer>();
+            renderer.sprite = sprite;
+            renderer.sortingOrder = 0;
+
+            var cameraHeight = Camera.main != null ? Camera.main.orthographicSize * 2f : 6.4f;
+            var spriteHeight = sprite.bounds.size.y;
+            if (spriteHeight > 0)
+            {
+                var scale = cameraHeight / spriteHeight;
+                splash.transform.localScale = new Vector3(scale, scale, 1);
+            }
+        }
+
+        private void BuildLabel()
+        {
+            var label = new GameObject("Provisional Label", typeof(TextMesh));
+            label.transform.position = new Vector3(0, -2.75f, -1);
+
+            var text = label.GetComponent<TextMesh>();
+            text.anchor = TextAnchor.MiddleCenter;
+            text.alignment = TextAlignment.Center;
+            text.fontSize = 48;
+            text.characterSize = 0.045f;
             text.color = new Color(1f, 0.92f, 0.45f);
             text.text = "Pantalla inicial provisional";
         }
